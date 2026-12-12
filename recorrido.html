@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Martín Fierro: Rastros en la noche</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="marco">
+  <header class="oculto">
+    <h1>Martín Fierro: Rastros en la noche</h1>
+    <h2>Recorrido con sonido</h2>
+    <p>Presione el botón de sonido para escuchar el bosque mientras recorre la historia. <a href="index.html" target="_self">Abrir el relato sin marco</a></p>
+  </header>
+  <iframe class="marco__relato" src="index.html" title="Relato interactivo"></iframe>
+  <aside class="sonido sonido--continuo" aria-label="Sonido de bosque">
+    <div class="sonido__boton">
+      <iframe src="https://www.youtube.com/embed/0R4sVTzDxPQ?loop=1&amp;playlist=0R4sVTzDxPQ&amp;playsinline=1&amp;rel=0"
+        title="Sonido de Bosque (presionar para escuchar o pausar)"
+        allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
+    <span>Sonido</span>
+  </aside>
+</body>
+</html>

@@ -1,0 +1,173 @@
+/* =========================================================
+   Martín Fierro: Rastros en la noche
+   Pampa nocturna: fuga, soledad, silencio y peligro
+   ========================================================= */
+:root{
+  --negro:#08090b; --carbon:#131316; --noche:#0e1422; --humo:#2b3342; --gris-azul:#7d879a;
+  --tierra:#4a3524; --cuero:#8a6a47; --hueso:#d8ccb0; --sepia:#b3a283; --ambar:#c8934a;
+  --titulo:"Cinzel",serif; --texto:"Lora",serif;
+  --lento:.9s ease;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--negro);scroll-behavior:smooth}
+
+/* ---------- Cursor facón ---------- */
+html,body,body *{cursor:url("img/facon.png") 2 2,auto}
+a,a *,summary,summary *{cursor:url("img/facon-activo.png") 2 2,pointer}
+
+/* ---------- Cielo, horizonte y luces lejanas ---------- */
+body.pagina{
+  --luz-x:78%;
+  min-height:100vh;color:var(--hueso);font-family:var(--texto);
+  font-optical-sizing:auto;line-height:1.75;
+  padding:2.5rem 1rem 9rem;position:relative;isolation:isolate;
+}
+body.pagina::before{ /* paisaje fijo: estrellas, resplandor, línea de la pampa */
+  content:"";position:fixed;inset:0;z-index:-2;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 90' preserveAspectRatio='none'%3E%3Cpath fill='%23060607' d='M0 55L40 53 45 40 49 53 120 56 126 46 131 56 250 52 330 55 338 44 330 38 345 30 362 33 372 42 358 46 355 55 470 53 476 41 480 53 600 54V90H0Z'/%3E%3C/svg%3E") bottom/100% 22vh no-repeat,
+    radial-gradient(circle 3px at var(--luz-x) 80.5%,#f0b565 0 60%,transparent 100%),
+    radial-gradient(ellipse 130px 40px at var(--luz-x) 80.5%,rgba(200,147,74,.28),transparent 100%),
+    radial-gradient(1px 1px at 12% 14%,#aab2c2 99%,transparent),
+    radial-gradient(1px 1px at 31% 8%,#7d879a 99%,transparent),
+    radial-gradient(1.5px 1.5px at 66% 19%,#c3c7d1 99%,transparent),
+    radial-gradient(1px 1px at 88% 9%,#8d96a8 99%,transparent),
+    radial-gradient(1px 1px at 93% 41%,#6d778c 99%,transparent),
+    radial-gradient(1px 1px at 6% 47%,#6d778c 99%,transparent),
+    linear-gradient(180deg,#050609 0%,var(--noche) 48%,#1c2435 76%,#2a2b31 81%,#0a0908 83%,var(--negro) 100%);
+}
+body.pagina::after{ /* bruma baja que se arrastra: la persecución */
+  content:"";position:fixed;left:-50%;bottom:6vh;width:200%;height:20vh;z-index:-1;pointer-events:none;
+  background:repeating-linear-gradient(100deg,transparent 0 14vw,rgba(125,135,154,.07) 22vw,transparent 30vw);
+  filter:blur(14px);animation:bruma 40s linear infinite alternate;
+}
+@keyframes bruma{to{transform:translateX(18%)}}
+.pagina-delatarlo,.pagina-decision{--luz-x:14%}
+.pagina-ocultarlo{--luz-x:90%}
+
+/* ---------- Encabezado y relato ---------- */
+h1,h2,h3{font-family:var(--titulo);font-optical-sizing:auto;font-style:normal;line-height:1.3}
+.cabecera{text-align:center;margin-bottom:1.75rem}
+h1{font-size:clamp(.95rem,2.6vw,1.2rem);font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--sepia)}
+.relato{
+  max-width:44rem;margin:0 auto;padding:clamp(1.4rem,5vw,3rem);
+  background:linear-gradient(rgba(19,19,22,.93),rgba(11,11,13,.95));
+  border-top:1px solid var(--tierra);border-bottom:1px solid var(--tierra);
+  box-shadow:0 30px 80px rgba(0,0,0,.65);
+}
+h2{font-size:clamp(1.7rem,6vw,2.5rem);font-weight:600;text-align:center;color:var(--hueso);
+   text-shadow:0 0 24px rgba(200,147,74,.25);margin-bottom:1.75rem}
+p{margin-bottom:1.15rem;font-size:1.07rem}
+em{color:#e2bd84}
+a{font-family:var(--texto);color:var(--ambar);text-underline-offset:.25em;
+  transition:color var(--lento),text-shadow var(--lento),background-color var(--lento),border-color var(--lento),box-shadow var(--lento)}
+a:hover,a:focus-visible{color:#e9c78f;text-shadow:0 0 12px rgba(224,160,80,.55)}
+a:focus-visible,summary:focus-visible{outline:1px dashed var(--ambar);outline-offset:4px}
+
+/* ---------- Imágenes ---------- */
+.lamina{margin:0 0 1.75rem}
+.lamina img{display:block;width:100%;height:auto;border:6px solid #1d1712;outline:1px solid var(--tierra);
+  filter:sepia(.35) saturate(.7) brightness(.82);transition:filter 1.6s ease}
+.lamina:hover img{filter:sepia(.25) saturate(.8) brightness(.96)}
+.lamina--grabado img{filter:sepia(.7) brightness(.72) contrast(.95)}
+.lamina--grabado:hover img{filter:sepia(.65) brightness(.82)}
+figcaption{font-style:italic;font-size:.88rem;color:var(--gris-azul);text-align:center;margin-top:.6rem}
+
+/* ---------- Navegación ---------- */
+.opciones{display:flex;flex-direction:column;align-items:center;gap:1rem;margin-top:2.25rem}
+.boton{display:inline-block;padding:.75rem 1.8rem;text-decoration:none;font-size:1.1rem;text-align:center;
+  border-top:1px solid var(--cuero);border-bottom:1px solid var(--cuero);
+  background:linear-gradient(90deg,transparent,rgba(74,53,36,.45),transparent)}
+.boton:hover,.boton:focus-visible{border-color:var(--ambar);box-shadow:0 0 28px -8px rgba(224,160,80,.6)}
+.volver{color:var(--gris-azul);font-size:.94rem}
+.opciones--decision{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;grid-auto-flow:column;gap:0 1.25rem;align-items:stretch}
+.decision{display:flex;align-items:center;justify-content:center;text-align:center;padding:1.3rem 1rem .6rem;
+  font-size:1.18rem;text-decoration:none;background:rgba(74,53,36,.3);border-top:2px solid var(--cuero)}
+.decision__nota{font-style:italic;font-size:.92rem;color:var(--sepia);text-align:center;padding:0 1rem 1.2rem;margin:0;background:rgba(74,53,36,.3)}
+.decision:nth-of-type(2),.decision:nth-of-type(2)+.decision__nota{background:rgba(43,51,66,.38)}
+.decision:nth-of-type(2){border-top-color:var(--gris-azul)}
+.decision:hover,.decision:focus-visible{background:rgba(138,106,71,.42);box-shadow:0 -10px 30px -12px rgba(224,160,80,.6)}
+
+/* ---------- Nodo 4: exploración (details/summary) ---------- */
+.pagina-rastros .relato{max-width:84rem;padding-inline:clamp(.8rem,3vw,2.5rem)}
+.intro{color:var(--sepia);max-width:44rem;margin-inline:auto;text-align:center}
+/* --ancho = ancho de la escena; los puntos se ubican en proporción a él */
+.exploracion{position:relative;container-type:inline-size;margin:1.5rem 0;--ancho:100cqw}
+.escena__dibujo{display:block;width:100%;height:auto;aspect-ratio:16/9;border:1px solid var(--tierra);box-shadow:0 20px 60px #000}
+.libreta{font-style:italic;font-size:.95rem;color:var(--sepia);margin:1rem 0;padding-bottom:.5rem;border-bottom:1px solid var(--tierra)}
+summary{position:absolute;list-style:none;display:flex;align-items:flex-end;justify-content:center;
+  left:calc(var(--ancho) * var(--x));top:calc(var(--ancho) * .5625 * var(--y));
+  width:calc(var(--ancho) * var(--w));height:calc(var(--ancho) * .5625 * var(--h));
+  border-radius:50%;transition:box-shadow var(--lento),background var(--lento)}
+summary::-webkit-details-marker{display:none}
+summary::before{ /* punto de luz que late: señala dónde investigar */
+  content:"";position:absolute;left:50%;top:40%;width:14px;height:14px;margin:-7px;border-radius:50%;
+  border:1px solid #f3cb88;background:rgba(240,181,101,.45);animation:latido 2.8s ease-out infinite}
+@keyframes latido{from{box-shadow:0 0 0 0 rgba(240,181,101,.7)}to{box-shadow:0 0 0 18px rgba(240,181,101,0)}}
+summary span{position:relative;font-style:italic;font-size:clamp(.62rem,1.6cqw,.95rem);line-height:1.3;white-space:nowrap;
+  padding:.1rem .5rem;background:rgba(8,9,11,.85);border-bottom:1px solid var(--cuero);color:var(--hueso)}
+summary:hover,summary:focus-visible{background:radial-gradient(ellipse,rgba(255,190,100,.35),transparent 70%);box-shadow:0 0 30px rgba(224,160,80,.35)}
+.pista[open] summary{box-shadow:inset 0 0 24px rgba(240,181,101,.4)}
+.pista[open] summary::before{animation:none;background:#f0b565}
+.pista[open] summary span{color:#e9c78f;border-color:var(--ambar)}
+.pista--huellas{--x:.10;--y:.69;--w:.24;--h:.30}
+.pista--facon{--x:.41;--y:.83;--w:.17;--h:.15}
+.pista--carta{--x:.515;--y:.55;--w:.11;--h:.15}
+.pista--fogon{--x:.75;--y:.80;--w:.20;--h:.19}
+.pista__texto{padding:1.1rem 1.25rem;margin-bottom:1rem;color:#2a1b0e;border-radius:2px;
+  background:linear-gradient(160deg,#d9c79c,#b9a274);box-shadow:inset 0 0 30px rgba(90,60,30,.45),0 8px 20px #000;animation:aparecer 1.2s ease}
+.pista__texto p{margin-bottom:.8rem;font-size:1rem;line-height:1.65}
+.pista__texto em{color:#5a2a10}
+.pista__texto q{display:block;font-style:italic;line-height:1.85}
+.pista__texto a,.pista__texto a:hover{color:#5a2a10;text-shadow:none;font-size:.9rem}
+.pista__texto::before{display:block;font-family:var(--titulo);font-weight:700;margin-bottom:.4rem}
+.pista--huellas .pista__texto::before{content:"Las huellas"}
+.pista--facon .pista__texto::before{content:"El facón"}
+.pista--carta .pista__texto::before{content:"La carta"}
+.pista--fogon .pista__texto::before{content:"El fogón"}
+@keyframes aparecer{from{opacity:0;transform:translateY(-6px)}}
+.susurro{font-style:italic;color:var(--gris-azul);text-align:center;margin-top:2rem}
+.susurro+.opciones{margin-top:.5rem}
+@media (min-width:1100px){ /* escritorio: escena a la izquierda, libreta a la derecha */
+  .exploracion{--ancho:66cqw;display:grid;grid-template-columns:66cqw 1fr;grid-template-rows:repeat(5,auto) 1fr;column-gap:1.5rem;align-items:start}
+  .escena__dibujo{grid-column:1;grid-row:1/-1}
+  .libreta{grid-column:2;margin-top:0}
+  .pista{grid-column:2}
+}
+
+/* ---------- Finales ---------- */
+.pagina-compartido{--luz-x:50%}
+.pagina-solitario::before{filter:saturate(.55) brightness(.85)}
+.pagina-final .relato p:last-of-type{font-style:italic}
+
+/* ---------- Créditos ---------- */
+.creditos{margin-top:2.25rem}
+.creditos h2{font-size:1.25rem;text-align:left;border-bottom:1px solid var(--tierra);padding-bottom:.4rem;margin-bottom:1.1rem}
+.ficha{margin-bottom:1.5rem}
+h3{font-size:1.02rem;font-weight:600;color:var(--sepia);margin-bottom:.45rem}
+.ficha p{font-size:.95rem;margin-bottom:.25rem;overflow-wrap:anywhere}
+.completar{color:var(--ambar);border-bottom:1px dashed var(--ambar)}
+.nota-sonido{text-align:center;margin:1.25rem 0 0;font-size:.95rem}
+
+/* ---------- Sonido: solo se ve el botón del reproductor ---------- */
+.sonido{position:fixed;right:1rem;bottom:1rem;z-index:10;display:flex;flex-direction:column;align-items:center;
+  padding:.4rem .4rem .25rem;background:var(--carbon);border:1px solid var(--tierra)}
+.sonido__boton{position:relative;width:70px;height:50px;overflow:hidden}
+.sonido__boton iframe{position:absolute;width:320px;height:200px;left:-125px;top:-75px;border:0;filter:sepia(1) brightness(.6) saturate(.8)}
+.sonido span{font-family:var(--texto);font-size:.72rem;color:var(--sepia)}
+/* recorrido.html: un único reproductor que no se reinicia al cambiar de nodo */
+.marco{overflow:hidden}
+.marco__relato{display:block;width:100vw;height:100vh;height:100dvh;border:0}
+.sonido--continuo{right:0;bottom:0;padding:.9rem 2rem 1rem .9rem}
+
+/* ---------- Pantallas chicas y movimiento reducido ---------- */
+@media (max-width:600px){
+  .opciones--decision{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row}
+  .decision__nota{margin-bottom:1rem}
+  .relato{padding:1.4rem 1.1rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  html{scroll-behavior:auto}
+}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
