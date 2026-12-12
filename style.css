@@ -13,7 +13,7 @@ html{background:var(--negro);scroll-behavior:smooth}
 
 /* ---------- Cursor facón ---------- */
 html,body,body *{cursor:url("img/facon.png") 2 2,auto}
-a,a *,summary,summary *{cursor:url("img/facon-activo.png") 2 2,pointer}
+a,a *,summary,summary *{cursor:url("facon-activo.png") 2 2,pointer}
 
 /* ---------- Cielo, horizonte y luces lejanas ---------- */
 body.pagina{
